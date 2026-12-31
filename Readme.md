@@ -94,23 +94,15 @@ git clone https://github.com/JtinPGoswami/public-portal.git
 cd public-portal
 ```
 
-### 2. Install Frontend Dependencies
+### 2. Install dependencies from the repository root
 
 ```bash
-cd client
-npm install
+npm ci
+npm ci --prefix client
+npm ci --prefix server
 ```
 
-### 3. Install Backend Dependencies
-
-Open another terminal:
-
-```bash
-cd server
-npm install
-```
-
-### 4. Configure Environment Variables
+### 3. Configure Environment Variables
 
 Create a `.env` file inside the `server` directory.
 
@@ -123,21 +115,11 @@ CLIENT_URL=http://localhost:5173
 
 Replace the placeholder values with your actual configuration. Never commit your `.env` file.
 
-### 5. Run the Application
+### 4. Run from the repository root
 
-**Start the backend:**
+Run `npm run dev` to start Vite and Express together. The backend requires a valid Atlas database user and connection string.
 
-```bash
-cd server
-npm run dev
-```
-
-**Start the frontend:**
-
-```bash
-cd client
-npm run dev
-```
+For a demo without Atlas, run `npm run dev:local` instead. It generates a temporary JWT secret and discards accounts on shutdown. Run `npm test` for isolated API tests. Both commands download a MongoDB binary on first use (about 600 MB on Windows).
 
 The application will be available at:
 
@@ -154,6 +136,8 @@ The application will be available at:
 | GET | `/api/auth/me` | Retrieve authenticated user details |
 
 ### Authentication
+
+Registration and login both return a token and user. The client asks users to log in after registration.
 
 Protected API requests require a valid JWT in the Authorization header:
 
@@ -185,7 +169,7 @@ The project uses feature branches for development.
 - Authentication APIs implemented.
 - Registration and login functionality implemented.
 - JWT-based authentication integrated.
-- Authentication testing completed.
+- Run `npm test` to check registration, hashing, login, roles and token verification.
 
 ---
 
