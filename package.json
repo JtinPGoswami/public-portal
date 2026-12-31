@@ -1,0 +1,16 @@
+{
+  "name": "public-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm test --prefix server",
+    "dev": "concurrently -k \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "dev:local": "concurrently -k \"npm run dev --prefix client\" \"npm run dev:local --prefix server\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
